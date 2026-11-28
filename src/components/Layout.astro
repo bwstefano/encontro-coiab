@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import About from './About.astro';
+import {config, demo, href, identity, measurementIdFor, base} from '../lib/catalog';
+import '../styles/estudo.css';
+interface Props { title?:string; description?:string; path?:string; image?:string; article?:boolean; home?:boolean }
+const {title=config.name,description=config.description,path='',image=identity.social,article=false,home=false}=Astro.props;
+const absolute = (value:string) => new URL(href(value), Astro.site).href;
+---
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title === config.name ? title : title + ' · ' + config.name}</title>
+<meta name="referrer" content="no-referrer"/><meta name="description" content={description}/><meta name="theme-color" content="#183e2b"/>
+{demo && <meta name="robots" content="noindex,nofollow"/>}
+{identity.logo && <link rel="icon" href={href(identity.logo)}/>}
+<link rel="canonical" href={absolute(path)}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+<meta property="og:type" content={article?'article':'website'}/><meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content={config.name}/><meta property="og:url" content={absolute(path)}/>
+{image && <meta property="og:image" content={absolute(image)}/>}
+</head>
+<body class="grade" data-measurement={measurementIdFor(Astro.site) || undefined} data-base={base} data-page-kind={home ? 'Exposição' : article ? 'Trabalho' : 'Sobre'} data-video-threshold={config.visibility.videoFraction}>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="masthead">
+{demo && <div class="review"><div class="wrap review-inner">Demonstração local · Acervo fictício</div></div>}
+<div class="wrap mast-inner">
+  <a class="identity" href={config.coiabUrl} aria-label={`COIAB · ${config.formation} (site institucional)`}>
+    {identity.logo && <picture><source media="(max-width:720px)" srcset={href(identity.logo)}/><img src={href(identity.logoLight || identity.logo)} alt="" width="62" height="62"/></picture>}
+    <span class="coiab-name">COIAB</span><span class="formation">{config.formation}</span>
+  </a>
+  <a class="about-trigger" href={href('sobre/')}><Icon name="info" size={19}/><span>Sobre<span class="wide-only"> o projeto</span></span></a>
+</div></header>
+<main id="conteudo" class:list={[home?'stage':'detail-page']} tabindex="-1"><slot/></main>
+{identity.partners && <footer class="footer"><div class="wrap"><h2>Realização e parcerias</h2>
+  <img class="partners" src={href(identity.partners)} width="2140" height="287" loading="lazy" alt="Régua com as categorias Realização, Projeto, Apoio e Parceiros. Créditos por extenso em Sobre o projeto."/>
+</div></footer>}
+{path !== 'sobre/' && <dialog id="about" aria-labelledby="about-title"><button class="dismiss" aria-label="Fechar"><Icon name="close"/></button><h2 id="about-title">Sobre o projeto</h2><About/></dialog>}
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <button class="dismiss" aria-label="Fechar"><Icon name="close"/></button><h2 id="share-title">Compartilhar trabalho</h2>
+  <p data-share-title></p><label for="share-url">Link permanente</label><input readonly type="url" id="share-url"/>
+  <button class="copy-link">Copiar link</button><span role="status" data-copy-status></span>
+  <div class="share-channels"><a data-channel="whatsapp">WhatsApp</a><a data-channel="facebook">Facebook</a><a data-channel="email">E-mail</a><button data-native hidden>Outras opções</button></div>
+</dialog>
+<noscript><style>.enhanced,.sound-row,.video-trigger,.share-work,.js-media {display:none!important}</style></noscript>
+<script src="../client/site.ts"></script>
+</body></html>

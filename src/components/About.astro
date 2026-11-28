@@ -1,0 +1,19 @@
+---
+import { Content } from '../config/sobre.md';
+import { config, identity, href, measurementIdFor } from '../lib/catalog';
+const links: { label: string; url: string }[] = config.links;
+---
+{identity.signature && <img loading="lazy" class="signature" src={href(identity.signature)} alt={config.formation}/>}
+<Content/>
+{links.length > 0 && <ul>{links.map(link=><li><a href={link.url}>{link.label}</a></li>)}</ul>}
+<section class="privacy" aria-labelledby="privacidade">
+  <h2 id="privacidade">Privacidade e estatísticas</h2>
+  {measurementIdFor(Astro.site)
+    ? <p>Esta edição usa o Google Analytics 4 para medir o alcance da exposição e prestar contas. O Google recebe o caminho público da página, os códigos dos trabalhos explorados e ações como reproduzir ou compartilhar. Os cookies de medição duram até 60 dias e permitem relacionar visitas nesse navegador. Os relatórios da equipe reúnem esses dados de forma agregada.</p>
+    : <p>A medição de audiência está desativada nesta edição.</p>}
+  <p>O histórico da aba guarda sua posição de leitura. Ao compartilhar, o navegador abre o serviço que você escolher.</p>
+  <p>Você pode desativar as estatísticas neste navegador. Sua escolha bloqueia novos envios e fica salva para visitas futuras. Limpar os dados do site pode apagar essa preferência.</p>
+  <button hidden type="button" data-opt-out>Desativar estatísticas neste navegador</button>
+  <p role="status" data-privacy-status></p>
+  <noscript><p>Com o JavaScript desligado, a medição permanece desativada.</p></noscript>
+</section>

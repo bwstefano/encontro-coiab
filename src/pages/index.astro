@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro';
+import Work from '../components/Work.astro';
+import Icon from '../components/Icon.astro';
+import {authorLabel, catalog, config, href, identity, permalink, territoryLabel} from '../lib/catalog';
+const entries=await catalog();
+const filters=[['all','Todos'],['texto','Textos'],['video','Vídeos'],['audio','Áudios']];
+---
+<Layout home>
+  <section class:list={['hero', {'hero-without-mobile-art': !identity.mobile}]} aria-labelledby="title" style={{'--panorama':identity.panorama ? 'url("'+href(identity.panorama)+'")':'none', '--mobile':identity.mobile ? 'url("'+href(identity.mobile)+'")':'none'}}>
+    <div class="hero-art" aria-hidden="true"></div><div class="hero-inner"><p class="eyebrow"><span></span>Exposição multimídia</p>
+    <h1 id="title">{config.name}</h1><p class="hero-desc">{config.description}</p></div>
+  </section>
+  <section class="controls enhanced" aria-label="Controles da exposição" hidden>
+    <div class="filter-block"><span class="control-title">Explorar por formato</span><div class="filters" role="group" aria-label="Filtrar trabalhos">{filters.map(([key,label])=><button data-filter={key} aria-pressed={key==='all'?'true':'false'}><Icon name={key} size={16}/>{label}</button>)}</div></div>
+    <button class="shuffle"><Icon name="shuffle"/><span>Embaralhar</span></button>
+    <div class="discover"><span id="count">0 de {entries.length} explorados</span><progress aria-label="Trabalhos explorados" max={entries.length||1} value="0"></progress></div>
+  </section>
+  <section class="collection" id="trabalhos" tabindex="-1" aria-label="Trabalhos da exposição" data-batch={config.batchSize} data-visibility={config.visibility.fraction} data-dwell={config.visibility.milliseconds}></section>
+  {entries.map(entry=><template data-work={entry.data.id} data-format={entry.data.format}><Work entry={entry}/></template>)}
+  <section class="wrap fallback"><h2>Trabalhos da exposição</h2>{entries.length ? <ul>{entries.map(({data})=><li><a href={permalink(data.slug)}>{data.title}</a> · {authorLabel(data, ', ')}{!data.location && ` · ${territoryLabel(data)}`}</li>)}</ul> : <p>A exposição ainda não tem trabalhos disponíveis.</p>}</section>
+  <div class="sequence-end enhanced" hidden><button data-more>Carregar mais trabalhos</button><p data-end-message aria-live="polite"></p><button data-again><Icon name="shuffle" size={16}/> Embaralhar novamente</button></div>
+</Layout>

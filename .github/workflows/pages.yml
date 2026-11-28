@@ -1,0 +1,85 @@
+name: Validar e publicar a exposição
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar o acervo editorial autorizado
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        base: ['/', '/encontro-coiab/']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:build
+        if: matrix.base == '/'
+      - run: npm run test:analytics
+        if: matrix.base == '/'
+      - run: npm run build
+        env:
+          COIAB_BASE: ${{ matrix.base }}
+          COIAB_ORIGEM: https://exemplo.invalid
+      - run: npm run build
+        env:
+          COIAB_ACERVO: publicacao
+          COIAB_BASE: ${{ matrix.base }}
+          COIAB_ORIGEM: https://exemplo.invalid
+
+  preparar:
+    needs: validar
+    if: github.event_name == 'workflow_dispatch' && inputs.publicar && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.0
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: |
+          export COIAB_BASE="${PAGES_PATH%/}/"
+          npm run build
+          test -n "$(find dist/trabalhos -name index.html -print -quit)"
+        env:
+          COIAB_ACERVO: publicacao
+          COIAB_ORIGEM: ${{ steps.pages.outputs.origin }}
+          PAGES_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

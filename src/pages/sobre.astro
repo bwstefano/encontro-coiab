@@ -1,0 +1,6 @@
+---
+import Layout from '../components/Layout.astro';
+import About from '../components/About.astro';
+import {href} from '../lib/catalog';
+---
+<Layout title="Sobre o projeto" path="sobre/"><h1>Sobre o projeto</h1><About/><p><a href={href()}>Explorar os trabalhos</a></p></Layout>

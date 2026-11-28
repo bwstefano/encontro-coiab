@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  src: string;
+  seconds: number;
+  peaks?: number[];
+}
+const {title, src, seconds, peaks} = Astro.props;
+const duration = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+const bars = peaks?.map((height, i) => {
+  const half = height * 0.27;
+  return `M${i * 4 + 2} ${(30 - half).toFixed(1)}v${(half * 2 || 0.1).toFixed(1)}`;
+}).join(' ');
+---
+<div class="sound-player" data-player>
+  <div class="sound-row">
+    <button type="button" class="sound-toggle" aria-label={'Reproduzir ' + title} data-title={title}>
+      <span class="play-glyph"><Icon name="play" size={27}/></span>
+      <span class="pause-glyph" hidden><Icon name="pause" size={27}/></span>
+    </button>
+    <div class="sound-time">
+      <div class:list={['sound-track', {'has-wave': bars}]}>
+        {bars && <svg viewBox={`0 0 ${peaks!.length * 4} 60`} preserveAspectRatio="none" aria-hidden="true">
+          <path d={bars} fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+        </svg>}
+        <input type="range" min="0" max={seconds} step="0.1" value="0" aria-label={'Posição em ' + title} aria-valuetext={'0:00 de ' + duration}/>
+      </div>
+      <div class="timestamps" aria-hidden="true"><span data-elapsed>0:00</span><span>{duration}</span></div>
+    </div>
+  </div>
+  <label class="speed">Velocidade <select aria-label={'Velocidade em ' + title}>{[0.75,1,1.25,1.5,2].map(speed=><option value={speed} selected={speed===1}>{String(speed).replace('.',',')}×</option>)}</select></label>
+  <audio data-src={src} preload="none" aria-label={title}></audio>
+  <p class="playback-error" role="status"></p>
+  <noscript><audio src={src} aria-label={title} controls preload="none"></audio></noscript>
+</div>

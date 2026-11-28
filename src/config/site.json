@@ -1,0 +1,29 @@
+{
+  "name": "Narrativas da Amazônia Indígena",
+  "description": "Textos, vídeos e áudios de comunicadores e comunicadoras indígenas.",
+  "formation": "Formação de comunicadores e comunicadoras indígenas",
+  "coiabUrl": "https://coiab.org.br/",
+  "origin": "http://127.0.0.1:4321",
+  "base": "/",
+  "batchSize": 6,
+  "visibility": {
+    "fraction": 0.5,
+    "milliseconds": 1000,
+    "videoFraction": 0.6
+  },
+  "identity": {
+    "logo": "identidade-visual/coiab-verde.webp",
+    "logoLight": "identidade-visual/coiab-branca.webp",
+    "signature": "identidade-visual/assinatura.webp",
+    "partners": "identidade-visual/regua.webp",
+    "panorama": "identidade-visual/arte-panoramica.webp",
+    "mobile": "identidade-visual/arte-celular.webp",
+    "social": "identidade-visual/assinatura.webp"
+  },
+  "links": [],
+  "analytics": {
+    "enabled": false,
+    "measurementId": "",
+    "allowedOrigin": ""
+  }
+}

@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import AudioPreview from './AudioPreview.astro';
+import { authorLabel, formats, href, permalink, territoryLabel, type PublicEntry } from '../lib/catalog';
+import { renderBody } from '../lib/body';
+interface Props { entry: PublicEntry; full?: boolean }
+const {entry,full=false}=Astro.props;
+const w=entry.data, kind=formats[w.format], url=permalink(w.slug);
+const { html: body, hasCover } = renderBody(entry);
+const showCover = w.format === 'video' || (w.cover && !(full && w.format === 'texto' && hasCover));
+const Heading = full ? 'h1' : 'h2';
+const duration = Math.floor((w.duration ?? 0)/60) + ':' + String((w.duration ?? 0)%60).padStart(2,'0');
+---
+<article class:list={['work',w.format,{'unillustrated':!showCover}]} data-id={w.id} data-format={w.format} data-url={url}>
+  {showCover && <div class="cover" style={w.format==='video' && w.ratio ? '--media-ratio:'+w.ratio : undefined}>
+    {w.cover && <img src={href(w.cover)} loading="lazy" alt={w.coverAlt} style={w.coverPosition ? `object-position:center ${w.coverPosition}` : undefined}/>}
+    <span class="tag"><Icon name={w.format} size={15}/>{kind}</span>
+    {w.format==='video' && <>
+      <button class="video-trigger" aria-label={'Reproduzir '+w.title}><Icon name="play" size={34}/></button>
+      <span class="duration">{duration}</span>
+      <video class="js-media" aria-label={w.title} data-src={href(w.media!)} controls playsinline preload="none" hidden>
+        {w.captions && <track kind="captions" srclang="pt-BR" label="Português" data-src={href(w.captions)}/>}
+      </video>
+      <noscript><video aria-label={w.title} src={href(w.media!)} controls playsinline preload="none">{w.captions && <track kind="captions" srclang="pt-BR" label="Português" src={href(w.captions)}/>}</video></noscript>
+      <span class="media-error" role="status"></span>
+    </>}
+  </div>}
+  <div class="card-content"><div class="card-head">
+    <span class="format-label"><Icon name={w.format} size={16}/>{kind}</span>
+    <button class="share-work enhanced" aria-label={'Compartilhar '+w.title} title="Compartilhar"><Icon name="share" size={18}/></button>
+  </div>
+  <div class="byline"><b>{authorLabel(w)}</b><span><Icon name="pin" size={14}/>{territoryLabel(w)}</span></div>
+  <Heading>{full ? w.title : <a class="work-link" href={url}>{w.title}</a>}</Heading>
+  <p class="intro">{w.description}</p>
+  {w.format==='texto' && !full
+    ? <details class="reading">
+        <summary><span class="closed">Continuar lendo</span><span class="opened">Recolher texto</span><Icon name="plus" size={16}/></summary>
+        <div class="prose reading-body" tabindex="0" role="region" aria-label={'Texto de ' + w.title} set:html={body}/>
+        <a class="reading-link" href={url}>Ler na página do trabalho</a>
+      </details>
+    : body.trim() && <div class="prose" set:html={body}/>}
+  {w.format==='audio' && <AudioPreview title={w.title} src={href(w.media!)} seconds={w.duration!} peaks={w.waveform}/>}
+  {w.transcript && <details class="transcript" id={full ? 'transcricao' : undefined} open={full}>
+    <summary>Transcrição</summary>
+    {typeof w.transcript === 'string' ? <>
+      <div class="prose reading-body" tabindex={full ? undefined : 0} role={full ? undefined : 'region'} aria-label={full ? undefined : 'Transcrição de ' + w.title}>
+        {w.transcript.split(/\n\s*\n/).map(paragraph => <p>{paragraph}</p>)}
+      </div>
+      {!full && <a class="reading-link" href={url + '#transcricao'}>Ler na página do trabalho</a>}
+    </> : <a href={href(w.transcript.href)}>Abrir transcrição</a>}
+  </details>}
+  {w.credits && <small class="credits">Créditos · {w.credits}</small>}
+  </div>
+</article>

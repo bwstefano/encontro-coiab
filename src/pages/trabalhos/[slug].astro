@@ -1,0 +1,13 @@
+---
+import { catalog,href } from '../../lib/catalog';
+import Layout from '../../components/Layout.astro';
+import Work from '../../components/Work.astro';
+export async function getStaticPaths() {
+  return (await catalog()).map(entry=>({params:{slug:entry.data.slug},props:{entry}}));
+}
+const {entry}=Astro.props;
+const w=entry.data;
+---
+<Layout title={w.title} description={w.description} image={w.cover} path={'trabalhos/'+w.slug+'/'} article>
+  <Work entry={entry} full/><p><a href={href()}>Explorar os demais trabalhos</a></p>
+</Layout>
