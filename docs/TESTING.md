@@ -114,6 +114,12 @@ O build de publicação em cópia local gerou 28 rotas de obras, além do iníci
 
 No Chrome, foram conferidas as 28 rotas, a reprodução de 13 mídias, o carregamento de dez faixas WebVTT e a listagem com JavaScript desligado. O vídeo de Bruna Sirayp foi testado com legenda ativa. As capas de texto foram conferidas a 390 px e 1.366 px. Elas preenchem a largura das molduras 16:9 e têm recorte vertical ajustado nos dois retratos. O texto individual mantém as fotografias no corpo. `npm run check`, `npm run test:build`, `npm run test:analytics` e `actionlint` passaram localmente ao longo da preparação do lote. A leitura editorial integral das legendas e transcrições, a confirmação dos ativos institucionais e o teste no endereço público acompanham a liberação final.
 
+### Primeiro lote publicado em 28/11/2026
+
+O GitHub Actions validou os builds na raiz e em `/encontro-coiab/`, executou os testes de build e de estatísticas simuladas e publicou a saída editorial. A página inicial, Sobre e as 28 rotas permanentes responderam com HTTP 200. Os endereços canônicos, os metadados Open Graph e suas imagens foram conferidos no endereço público, assim como as artes de abertura para desktop e celular. [Execução do GitHub Actions](https://github.com/bwstefano/encontro-coiab/actions/runs/46188397699) · [Site publicado](https://bwstefano.github.io/encontro-coiab/)
+
+No Chrome para macOS, o vídeo de Bruna Sirayp e o áudio *Monitoramento no Riozinho* avançaram até 15 segundos. Os pedidos parciais do vídeo MP4 e do áudio MP3 retornaram HTTP 206 e o intervalo de bytes pedido. A legenda WebVTT de Bruna respondeu no endereço público. O HTML das 30 páginas permaneceu sem a tag do Analytics. O ensaio público cobriu uma obra de áudio e uma de vídeo, e a revisão editorial de legendas, transcrições e campos pendentes segue com a equipe.
+
 ## Roteiro de aceitação por fase
 
 Registrar para cada execução a fase, a versão testada, o ambiente, os passos, o resultado observado e qualquer pendência. Usar fichas fictícias identificadas com os três formatos, incluindo autorias múltiplas, um título longo, cartão maior que a tela, obras sem foto e sem transcrição, vídeos vertical, quadrado e horizontal. Para o feed, incluir mais de dois lotes e repetir com coleções de zero e um trabalho.

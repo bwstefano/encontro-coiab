@@ -2,6 +2,8 @@
 
 Site estático em português do Brasil para descobrir textos, vídeos e áudios. O acervo editorial reúne 28 trabalhos da Formação de Comunicadores e Comunicadoras Indígenas da COIAB. A publicação é gerada pelo GitHub Pages com GitHub Actions.
 
+[Visitar Narrativas da Amazônia Indígena](https://bwstefano.github.io/encontro-coiab/)
+
 ## Abrir no computador
 
 Use Node 24 e npm. Esta entrega foi verificada com Node 24.14.0 e npm 11.9.0.

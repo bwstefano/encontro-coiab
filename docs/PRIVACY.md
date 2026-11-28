@@ -52,6 +52,12 @@ A visibilidade exige metade da menor altura entre cartão e área de leitura por
 4. Revisar a medição otimizada do fluxo. Desligar a medição otimizada automática do fluxo para evitar eventos paralelos de página, vídeo, busca, links, arquivos e formulários. Validar os parâmetros efetivos na rede.
 5. Cadastrar dimensões de escopo de evento para `content_id`, `content_format`, `play_origin`, `filter` e, quando as dimensões nativas forem insuficientes, para o método de compartilhamento (`method`) e o marco de reprodução (`percent`). Verificar nomes e valores em ambiente de teste antes do cadastro na propriedade final.
 
+### Preparação da propriedade em 28/11/2026
+
+O projeto tem uma conta, uma propriedade e um fluxo Web dedicados ao endereço publicado. A configuração usa o fuso de Manaus e o real brasileiro, retenção de dois meses para eventos e usuários e prazo sem reinício com nova atividade. O compartilhamento opcional da conta, o Google Signals, a coleta de dados fornecidos pelo usuário, os dados granulares de localização e dispositivo, a personalização de anúncios e a medição otimizada do fluxo estão desligados. A propriedade está sem vínculos com o Google Ads.
+
+As dimensões de evento cadastradas são `content_id`, `content_format`, `play_origin`, `filter` e `percent`. O método de compartilhamento usa a dimensão nativa `method` em Explorações. A configuração pública do site segue com o GA4 desligado e a avaliação abaixo pendente. [Dimensões nativas em Explorações](https://developers.google.com/analytics/devguides/reporting/data/v1/exploration-api-schema)
+
 ## Decisão jurídica antes da ativação pública
 
 O briefing propõe legítimo interesse e ausência de banner. A avaliação deve documentar finalidade específica, necessidade de cookies e das métricas por trabalho, expectativas razoáveis dos visitantes, riscos e possíveis medidas menos intrusivas. O interesse por uma narrativa indígena pode ser sensível em contexto, e o responsável deve avaliar riscos de inferência e reidentificação, sobretudo com públicos pequenos. Considerar minimização, acesso restrito, oposição e limites dos relatórios. [Guia de legítimo interesse da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_hipoteses_legais_tratamento_de_dados_pessoais_legitimo_interesse) · [Guia de cookies da ANPD](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf)

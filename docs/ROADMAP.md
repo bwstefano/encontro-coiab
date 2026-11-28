@@ -1,6 +1,6 @@
 # Plano de desenvolvimento
 
-**Marco atual — Fase 3 aprovada em 28/11/2026.** A Fase 4 está em andamento, com o primeiro lote de 28 trabalhos preparado localmente e GA4 desligado por decisão do responsável.
+**Marco atual — Primeiro lote publicado em 28/11/2026.** Os 28 trabalhos estão no GitHub Pages. A Fase 4 segue em revisão editorial. A conta e a propriedade do Analytics estão configuradas, com a coleta do site desligada.
 
 Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicação **em desenvolvimento**. Marcar a caixa como **concluída** quando houver evidência. A indicação **aprovada** exige manifestação do responsável e data registrada. Em cada passagem de fase, atualizar os documentos, executar os testes aplicáveis, demonstrar o resultado, registrar limitações e fazer commit se houver repositório.
 
@@ -48,7 +48,7 @@ Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicaçã
 
 ## Fase 4 — Acervo definitivo e publicação
 
-**Em andamento desde 28/11/2026.** O acervo real está em revisão na prévia local. O lote editorial de 28 trabalhos está preparado para validação local e liberação posterior.
+**Primeiro lote no ar desde 28/11/2026.** A revisão editorial das fichas e dos materiais pode seguir a partir do [site público](https://bwstefano.github.io/encontro-coiab/).
 
 - [x] **Preparação técnica** — Gerar e inspecionar o pacote editorial na raiz e em subdiretório com GA4 desligado. Repetir o build, conferir equivalência dos arquivos, rever limites do Pages e documentar manutenção e recuperação. [Procedimentos](../README.md#manutenção-e-recuperação)
 - [x] **Testes com a demonstração** — Medir a abertura em conexão limitada, conferir recuperação da mídia após falha, testar navegação, acessibilidade e retorno de foco nos diálogos. [Resultados locais](TESTING.md#fase-4--preparação-local--28112026)
@@ -59,15 +59,16 @@ Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicaçã
 - [ ] Aplicar identidade e régua definitivas. Revisar a apresentação de todas as categorias, links, compartilhamentos e metadados externos no domínio/base escolhido.
 - [ ] Medir tamanho total, arquivos individuais e impacto do histórico. Revalidar limites e condições do GitHub Pages. Avaliar eventual migração separadamente, somente se a medição justificar.
 - [ ] Testar desempenho em conexão limitada, acessibilidade, navegadores e dispositivos. Registrar aparelhos, versões, condições, resultados e barreiras editoriais.
-- [x] **Publicação autorizada pelo responsável em 28/11/2026** — Usar o repositório `bwstefano/encontro-coiab` e manter o README em português.
-- [ ] Configurar o GitHub Pages e publicar o artefato validado. Após publicação, testar rotas, `Range`, busca na mídia e compartilhamento no endereço público. Ativar GA4 somente mediante decisão jurídica e autorização específica.
+- [x] **Publicação autorizada pelo responsável em 28/11/2026** — Usar o repositório `bwstefano/encontro-coiab`, tornar o repositório público e manter o README em português.
+- [x] **GitHub Pages publicado e verificado em 28/11/2026** — Conferir as 28 obras, a resposta a pedidos `Range`, o avanço em áudio e vídeo e os metadados de compartilhamento no endereço público. [Resultados](TESTING.md#primeiro-lote-publicado-em-28112026)
+- [x] **Propriedade do Analytics configurada em 28/11/2026** — Criar conta, propriedade e fluxo Web dedicados. A ativação da coleta continua condicionada à decisão jurídica e à autorização específica. [Plano de privacidade](PRIVACY.md)
 - [ ] **Aceite** — Acervo autorizado publicado e verificado no endereço final, configurações de privacidade correspondem à decisão aprovada, documentação de manutenção/recuperação conferida e versão final aprovada.
 
 ## O que depende de quem
 
 | Quando | Insumo ou decisão | Encaminhamento |
 | --- | --- | --- |
-| Agora | Primeiro lote editorial, revisões e permissões de uso | A equipe confere as 28 fichas e os derivados em prévia privada e libera o pacote para publicação. |
+| Agora | Revisão editorial do primeiro lote | A equipe confere as 28 fichas publicadas, as autorias e os territórios em revisão, as legendas e as transcrições. |
 | Fase 1 | Manual, fontes/licenças, onça isolada, régua empilhada ou vetores, se disponíveis | Equipe de identidade confirma ativos e usos. Há alternativa local com os PNGs existentes para cada estudo. |
 | Fase 2 | Destino Git, acesso de manutenção, branch e condições de uso do Pages | Responsável confirma onde versionar. O build pode ser testado localmente antes do deploy. |
 | Se houver decisão futura de medir | Contato do controlador, avaliação jurídica, propriedade de teste e autorização específica | GA4 fica desligado na Fase 4 por decisão do responsável. |
