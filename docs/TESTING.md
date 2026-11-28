@@ -88,6 +88,8 @@ O ensaio de estatísticas rodou no Google Chrome 158.0.8127.37 para macOS. Uma c
 
 A verificação externa no DebugView e nos relatórios do Google depende de uma propriedade exclusiva de teste. A inspeção dos pedidos e cookies reais da biblioteca do Google e as configurações administrativas da propriedade permanecem pendentes. A demonstração segue com a medição desligada.
 
+**Revisão de minimização em 28/11/2026.** O ensaio com tag substituta passou a conferir que o `page_view` direto de uma obra leva o código neutro e o formato, com caminho genérico e título técnico. Um slug de teste, marcador em consulta, referência e fragmento ficaram fora dos comandos da aplicação. A requisição da tag chegou sem cabeçalho de referência. O endereço canônico público continuou identificando a obra. O teste também cobre vinculação entre domínios desligada, coleta por padrão quando habilitada, preferência acionada por teclado e persistência entre abas, incluindo Sobre em largura de 390 px. A inspeção da biblioteca real continua pendente em propriedade exclusiva de teste. [Avaliação do legítimo interesse](PRIVACY.md#avaliação-do-legítimo-interesse)
+
 ## Fase 4 · Preparação local · 28/11/2026
 
 O responsável aprovou a Fase 3, pediu manter o GA4 desligado e confirmou que o primeiro lote editorial ainda não está disponível. O ensaio usou a demonstração para as interações e gerou o acervo editorial vazio em diretórios temporários. Ambiente de teste em macOS 27.2.1, Node 24.14.0 e npm 11.9.0.

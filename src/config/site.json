@@ -22,8 +22,8 @@
   },
   "links": [],
   "analytics": {
-    "enabled": false,
-    "measurementId": "",
-    "allowedOrigin": ""
+    "enabled": true,
+    "measurementId": "G-YM3P0GRKNE",
+    "allowedOrigin": "https://bwstefano.github.io"
   }
 }

@@ -1,6 +1,6 @@
 # Plano de desenvolvimento
 
-**Marco atual — Primeiro lote publicado em 28/11/2026.** Os 28 trabalhos estão no GitHub Pages. A Fase 4 segue em revisão editorial. A conta e a propriedade do Analytics estão configuradas, com a coleta do site desligada.
+**Marco atual — Primeiro lote publicado em 28/11/2026.** Os 28 trabalhos estão no GitHub Pages. A Fase 4 segue em revisão editorial. A conta e a propriedade do Analytics estão configuradas, com coleta autorizada na edição pública.
 
 Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicação **em desenvolvimento**. Marcar a caixa como **concluída** quando houver evidência. A indicação **aprovada** exige manifestação do responsável e data registrada. Em cada passagem de fase, atualizar os documentos, executar os testes aplicáveis, demonstrar o resultado, registrar limitações e fazer commit se houver repositório.
 
@@ -61,7 +61,7 @@ Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicaçã
 - [ ] Testar desempenho em conexão limitada, acessibilidade, navegadores e dispositivos. Registrar aparelhos, versões, condições, resultados e barreiras editoriais.
 - [x] **Publicação autorizada pelo responsável em 28/11/2026** — Usar o repositório `bwstefano/encontro-coiab`, tornar o repositório público e manter o README em português.
 - [x] **GitHub Pages publicado e verificado em 28/11/2026** — Conferir as 28 obras, a resposta a pedidos `Range`, o avanço em áudio e vídeo e os metadados de compartilhamento no endereço público. [Resultados](TESTING.md#primeiro-lote-publicado-em-28112026)
-- [x] **Propriedade do Analytics configurada em 28/11/2026** — Criar conta, propriedade e fluxo Web dedicados. A ativação da coleta continua condicionada à decisão jurídica e à autorização específica. [Plano de privacidade](PRIVACY.md)
+- [x] **Propriedade do Analytics configurada em 28/11/2026** — Criar conta, propriedade e fluxo Web dedicados. O responsável autorizou a ativação pública da coleta em 28/11/2026. [Plano de privacidade](PRIVACY.md)
 - [ ] **Aceite** — Acervo autorizado publicado e verificado no endereço final, configurações de privacidade correspondem à decisão aprovada, documentação de manutenção/recuperação conferida e versão final aprovada.
 
 ## O que depende de quem
@@ -71,5 +71,5 @@ Uma caixa aberta indica **pendente**. Uma atividade iniciada recebe a indicaçã
 | Agora | Revisão editorial do primeiro lote | A equipe confere as 28 fichas publicadas, as autorias e os territórios em revisão, as legendas e as transcrições. |
 | Fase 1 | Manual, fontes/licenças, onça isolada, régua empilhada ou vetores, se disponíveis | Equipe de identidade confirma ativos e usos. Há alternativa local com os PNGs existentes para cada estudo. |
 | Fase 2 | Destino Git, acesso de manutenção, branch e condições de uso do Pages | Responsável confirma onde versionar. O build pode ser testado localmente antes do deploy. |
-| Se houver decisão futura de medir | Contato do controlador, avaliação jurídica, propriedade de teste e autorização específica | GA4 fica desligado na Fase 4 por decisão do responsável. |
+| Estatísticas da exposição | Autorização do responsável registrada em 28/11/2026 | A página Sobre oferece oposição à coleta. O plano de privacidade documenta a avaliação e as pendências. |
 | Fase 4 | Trabalhos, indicações territoriais, autorização por mídia, título final, créditos, links, domínio e liberação de publicação | Equipe editorial e responsável conferem o lote definitivo e o artefato gerado. |

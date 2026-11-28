@@ -9,11 +9,14 @@ const links: { label: string; url: string }[] = config.links;
 <section class="privacy" aria-labelledby="privacidade">
   <h2 id="privacidade">Privacidade e estatísticas</h2>
   {measurementIdFor(Astro.site)
-    ? <p>Esta edição usa o Google Analytics 4 para medir o alcance da exposição e prestar contas. O Google recebe o caminho público da página, os códigos dos trabalhos explorados e ações como reproduzir ou compartilhar. Os cookies de medição duram até 60 dias e permitem relacionar visitas nesse navegador. Os relatórios da equipe reúnem esses dados de forma agregada.</p>
+    ? <>
+        <p>Esta edição usa o Google Analytics 4 para avaliar o alcance da exposição e de cada trabalho e prestar contas sobre a iniciativa. A medição começa ao visitar o site, a menos que você a tenha desativado neste navegador.</p>
+        <p>O Google recebe dados técnicos, o tipo de página e, quando pertinente, o código do trabalho e ações como reproduzir ou compartilhar. Os cookies de estatísticas permitem relacionar visitas deste navegador e duram até 60 dias. A propriedade está configurada para reter os dados detalhados de usuários e eventos por dois meses. A equipe usa totais nos relatórios.</p>
+      </>
     : <p>A medição de audiência está desativada nesta edição.</p>}
-  <p>O histórico da aba guarda sua posição de leitura. Ao compartilhar, o navegador abre o serviço que você escolher.</p>
-  <p>Você pode desativar as estatísticas neste navegador. Sua escolha bloqueia novos envios e fica salva para visitas futuras. Limpar os dados do site pode apagar essa preferência.</p>
+  <p>Você pode desativar as estatísticas neste navegador e continuar lendo, ouvindo e assistindo. Sua escolha interrompe novos envios, remove os cookies de estatísticas da exposição e fica salva para visitas futuras. Limpar os dados do site pode apagar essa preferência.</p>
   <button hidden type="button" data-opt-out>Desativar estatísticas neste navegador</button>
   <p role="status" data-privacy-status></p>
+  <p>O histórico da aba guarda sua posição de leitura. Ao compartilhar, o navegador abre o serviço que você escolher.</p>
   <noscript><p>Com o JavaScript desligado, a medição permanece desativada.</p></noscript>
 </section>

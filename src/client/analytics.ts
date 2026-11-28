@@ -8,6 +8,7 @@ const key = 'coiab:oposicao:' + base;
 const id = body.dataset.measurement || '';
 const disableKey = `ga-disable-${id}` as const;
 const eligible = !!id && canonical?.origin === location.origin && location.protocol === 'https:';
+const pageKind = body.dataset.pageKind;
 const control = document.querySelector<HTMLButtonElement>('[data-opt-out]');
 const status = document.querySelector<HTMLElement>('[data-privacy-status]');
 const cookiePrefix = 'coiabexpo';
@@ -16,7 +17,8 @@ type Filter = 'todos' | 'texto' | 'video' | 'audio';
 export type Method = 'copiar' | 'whatsapp' | 'facebook' | 'email' | 'nativo';
 export type PlayOrigin = 'automatico' | 'manual';
 type Event =
-  | { name: 'page_view' | 'feed_shuffle' | 'feed_complete' | 'about_open' }
+  | { name: 'page_view'; card?: HTMLElement }
+  | { name: 'feed_shuffle' | 'feed_complete' | 'about_open' }
   | { name: 'filter_change'; filter: Filter }
   | { name: 'content_view' | 'article_expand'; card: HTMLElement }
   | { name: 'share'; card: HTMLElement; method: Method }
@@ -37,6 +39,12 @@ let opposed = false;
 let storageFailed = false;
 let tag: HTMLScriptElement | undefined;
 const pending: Hit[] = [];
+
+function measurePage() {
+  const card =
+    pageKind === 'Trabalho' ? document.querySelector<HTMLElement>('main article.work') : undefined;
+  measure(card ? { name: 'page_view', card } : { name: 'page_view' });
+}
 
 function preferenceBlocks() {
   try {
@@ -121,7 +129,7 @@ function maySend() {
 export function measure(event: Event) {
   if (!maySend()) return false;
   const params: Hit['params'] = {};
-  if ('card' in event) {
+  if ('card' in event && event.card) {
     const { id: contentId, format } = event.card.dataset;
     if (
       !contentId ||
@@ -162,7 +170,7 @@ export function initAnalytics() {
   });
   addEventListener('pageshow', (event) => {
     syncPreference();
-    if (event.persisted) measure({ name: 'page_view' });
+    if (event.persisted) measurePage();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncPreference();
@@ -178,11 +186,13 @@ export function initAnalytics() {
     return;
   }
 
+  // O código da obra é suficiente para medi-la. O caminho enviado indica só o tipo de página.
+  const pagePath = pageKind === 'Trabalho' ? 'trabalhos/' : pageKind === 'Sobre' ? 'sobre/' : '';
   const settings = {
-    page_location: canonical.origin + canonical.pathname,
+    page_location: new URL(base + pagePath, canonical.origin).href,
     page_referrer: '',
     ignore_referrer: true,
-    page_title: body.dataset.pageKind,
+    page_title: pageKind,
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -205,10 +215,11 @@ export function initAnalytics() {
     ad_user_data: 'denied',
     ad_personalization: 'denied',
   });
+  sendCommand('set', 'linker', { domains: [], accept_incoming: false, decorate_forms: false });
   sendCommand('set', settings);
   sendCommand('js', new Date());
   if (!maySend()) return;
-  measure({ name: 'page_view' });
+  measurePage();
 
   tag = document.createElement('script');
   tag.async = true;

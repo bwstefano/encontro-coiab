@@ -43,7 +43,7 @@ O schema completo e as regras editoriais estão na [especificação](docs/SPECIF
 
 ## Configuração e acervo editorial
 
-Edite [site.json](src/config/site.json) para mudar nome, descrição, identidade visual, links, lote, parâmetros de visibilidade, domínio e caminho base. Ao preparar o acervo definitivo, informe os derivados institucionais liberados, incluindo `identity.social`, a imagem de compartilhamento para obras sem capa. O [texto institucional](src/config/sobre.md) alimenta o modal e a página Sobre. O GA4 segue desligado.
+Edite [site.json](src/config/site.json) para mudar nome, descrição, identidade visual, links, lote, parâmetros de visibilidade, domínio e caminho base. Ao preparar o acervo definitivo, informe os derivados institucionais liberados, incluindo `identity.social`, a imagem de compartilhamento para obras sem capa. O [texto institucional](src/config/sobre.md) alimenta o modal e a página Sobre.
 
 | Variável de build | Uso |
 | --- | --- |
@@ -62,7 +62,7 @@ Para compor o acervo editorial, reúna cada texto ou mídia com seu título, lin
 
 A página [Sobre, na seção Privacidade](http://127.0.0.1:4321/sobre/#privacidade), e o modal institucional oferecem o mesmo controle. É possível registrar a oposição mesmo quando a edição está com a medição desligada.
 
-Os três campos em `analytics` de [site.json](src/config/site.json) controlam a integração. Para uma publicação cuja coleta tenha sido autorizada, informe o ID do fluxo em `measurementId`, a origem HTTPS exata em `allowedOrigin` e `enabled: true`. O valor de `allowedOrigin` não inclui o subdiretório nem a barra final. Gere novamente o build editorial. Para desligar a coleta no site, use `enabled: false` e redistribua o build. A configuração atual mantém o ID de medição em branco.
+Os três campos em `analytics` de [site.json](src/config/site.json) controlam a integração. Para uma publicação cuja coleta tenha sido autorizada, informe o ID do fluxo em `measurementId`, a origem HTTPS exata em `allowedOrigin` e `enabled: true`. O valor de `allowedOrigin` não inclui o subdiretório nem a barra final. Gere novamente o build editorial. Para desligar a coleta no site, use `enabled: false` e redistribua o build. A configuração pública limita a medição à origem HTTPS do GitHub Pages da exposição.
 
 A propriedade precisa da configuração manual de retenção, compartilhamento, medição otimizada e dimensões de evento descrita no [plano de privacidade](docs/PRIVACY.md). O mesmo documento registra a avaliação necessária para decidir sobre cookies e transferências internacionais.
 

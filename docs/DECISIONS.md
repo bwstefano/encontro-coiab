@@ -75,4 +75,8 @@ O contrato tem 12 eventos próprios após a retirada da economia de dados. A vis
 
 O responsável aprovou a implementação de estatísticas e privacidade e orientou manter o GA4 desligado. A configuração continua com `enabled: false`, sem ID e sem origem de coleta. O primeiro lote de obras ainda não está disponível. Os testes desta etapa usam o acervo fictício local, e o pacote editorial contém somente o início, Sobre e os recursos técnicos da interface.
 
+## 28/11/2026 — Revisão de privacidade para coleta por trabalho
+
+Com o primeiro lote publicado, o responsável reafirmou as seções 14.1 e 14.2 do briefing. A implementação prevê GA4 convencional com cookies, oposição persistente em Sobre e medição por trabalho para avaliar alcance e uso. Os códigos de catálogo identificam as obras nos eventos e os caminhos de medição são genéricos. A autorização expressa da coleta pública foi concedida em 28/11/2026. O plano de privacidade conserva o registro da avaliação e das pendências. [Plano de privacidade](PRIVACY.md#avaliação-do-legítimo-interesse)
+
 A régua fornecida e os derivados da demonstração continuam disponíveis para conferência interna. A equipe editorial ainda precisa confirmar o título, o texto institucional, as grafias das organizações e as peças que podem entrar na publicação. A autorização para publicar será solicitada após a conferência da prévia com o acervo real.

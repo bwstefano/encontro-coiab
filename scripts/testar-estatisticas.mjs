@@ -8,6 +8,8 @@ import { withTestBuild } from './build-temporario.mjs';
 const origin = 'https://exemplo.invalid';
 const base = '/exposicao/';
 const home = origin + base;
+const videoSlug = 'video-marcador-privado';
+const videoPage = home + 'trabalhos/' + videoSlug + '/';
 const id = 'G-TESTE00001';
 const tagUrl = 'https://www.googletagmanager.com/gtag/js?id=' + id;
 const collector = `
@@ -65,7 +67,7 @@ function prepare({ path, build }) {
       '---\nid: obra-0' +
         index +
         '\nslug: ' +
-        format +
+        (format === 'video' ? videoSlug : format) +
         '\nformat: ' +
         format +
         '\ntitle: Ensaio editorial\ndescription: Descrição de teste\nlocation: Lugar editorial\nauthors: [Autoria editorial]\npublished: true\n' +
@@ -112,6 +114,7 @@ async function contextFor(browser, path, behavior = {}) {
     const url = new URL(route.request().url());
     if (url.href === tagUrl) {
       requests.push(url.href);
+      if ((await route.request().allHeaders()).referer) unexpected.push('Referência HTTP enviada à tag');
       if (behavior.tag) return behavior.tag(route);
       return route.fulfill({ contentType: 'application/javascript', body: collector });
     }
@@ -179,10 +182,17 @@ async function eventsAndPrivacy(browser, path) {
     const settings = commands.find((c) => c[0] === 'config')[2];
     assert.equal(settings.page_location, home);
     assert.equal(settings.page_referrer, '');
+    assert.equal(settings.ignore_referrer, true);
     assert.equal(settings.page_title, 'Exposição');
     assert.equal(settings.send_page_view, false);
     assert.equal(settings.allow_google_signals, false);
     assert.equal(settings.allow_ad_personalization_signals, false);
+    assert.ok(!('user_id' in settings) && !('client_id' in settings));
+    assert.deepEqual(commands.find((c) => c[0] === 'set' && c[1] === 'linker')[2], {
+      domains: [],
+      accept_incoming: false,
+      decorate_forms: false,
+    });
     for (const card of await page.locator('article.work').all()) {
       await card.scrollIntoViewIfNeeded();
       const code = await card.getAttribute('data-id');
@@ -291,10 +301,12 @@ async function eventsAndPrivacy(browser, path) {
     );
     await page.locator('article.video .work-link').click();
     await waitForHit(page, 'page_view');
-    assert.equal(
-      await page.evaluate(() => window.commands.find((c) => c[0] === 'config')[2].page_title),
-      'Trabalho',
-    );
+    assert.equal(page.url(), videoPage);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), videoPage);
+    assert.deepEqual((await hits(page)).find(([n]) => n === 'page_view')[1], {
+      content_id: 'obra-02',
+      content_format: 'video',
+    });
     await page.goBack();
     await page.locator('article.video').waitFor();
     const previous = (await hits(page)).filter(([n]) => n === 'video_start').length;
@@ -315,8 +327,28 @@ async function eventsAndPrivacy(browser, path) {
     await filter('Vídeos');
     await video.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     // O player nativo foi iniciado antes do embaralhamento; uma nova página também exercita o autoplay.
-    await page.goto(home + 'trabalhos/video/');
+    await page.goto(videoPage + '?utm_source=MARCADOR_PRIVADO&_gl=MARCADOR_PRIVADO#MARCADOR_PRIVADO', {
+      referer: 'https://origem.invalid/MARCADOR_PRIVADO',
+    });
     await waitForHit(page, 'video_start');
+    const directCommands = await page.evaluate(() => window.commands);
+    const directSettings = directCommands.find((c) => c[0] === 'config')[2];
+    assert.equal(directSettings.page_location, home + 'trabalhos/');
+    assert.equal(directSettings.page_referrer, '');
+    assert.equal(directSettings.page_title, 'Trabalho');
+    assert.deepEqual(
+      directCommands.find((c) => c[0] === 'set' && typeof c[1] === 'object')[1],
+      directSettings,
+    );
+    assert.ok(
+      !/marcador-privado|MARCADOR_PRIVADO|origem\.invalid|Ensaio editorial/.test(
+        JSON.stringify(directCommands),
+      ),
+    );
+    assert.deepEqual((await hits(page)).find(([n]) => n === 'page_view')[1], {
+      content_id: 'obra-02',
+      content_format: 'video',
+    });
     assert.equal((await hits(page)).find(([n]) => n === 'video_start')[1].play_origin, 'automatico');
     await page.locator('video.js-media').evaluate((el) => {
       el.playbackRate = 4;
@@ -328,8 +360,20 @@ async function eventsAndPrivacy(browser, path) {
         .every(([, p]) => p.play_origin === 'automatico'),
     );
     const other = await ctx.newPage();
+    await other.setViewportSize({ width: 390, height: 844 });
     await other.goto(home + 'sobre/');
     await waitForHit(other, 'page_view');
+    const aboutSettings = await other.evaluate(
+      () => window.commands.find((c) => c[0] === 'config')[2],
+    );
+    assert.equal(aboutSettings.page_location, home + 'sobre/');
+    assert.equal(aboutSettings.page_title, 'Sobre');
+    assert.deepEqual((await hits(other)).find(([n]) => n === 'page_view')[1], {});
+    assert.match(await other.locator('.privacy').innerText(), /A medição começa ao visitar o site/);
+    assert.equal(
+      await other.getByRole('button', { name: 'Desativar estatísticas neste navegador' }).count(),
+      1,
+    );
     const othersBefore = (await hits(other)).length;
     await ctx.addCookies(
       ['coiabexpo_ga', 'coiabexpo_ga_TESTE00001', 'preferencia_alheia'].map((name) => ({
@@ -341,7 +385,7 @@ async function eventsAndPrivacy(browser, path) {
       })),
     );
     await page.getByRole('link', { name: 'Sobre o projeto', exact: true }).click();
-    await page.locator('[data-opt-out]').click();
+    await page.locator('[data-opt-out]').press('Enter');
     await other.waitForFunction(() => window['ga-disable-G-TESTE00001'] === true);
     assert.ok((await other.locator('[data-privacy-status]').innerText()).includes('por sua escolha'));
     const cookies = (await ctx.cookies()).map((c) => c.name);
